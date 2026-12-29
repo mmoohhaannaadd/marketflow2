@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Routes, Route, NavLink, Navigate } from 'react-router-dom';
-import { getUser, logout } from './api';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { getUser } from './api';
+import Layout from './Layout';
 import Login from './Login';
 import './style.css';
 
@@ -15,21 +16,14 @@ function App() {
 
   return (
     <BrowserRouter>
-      <nav>
-        <b>MarketFlow</b>
-        {allowed.filter((p) => p.route.label).map((p) => (
-          <NavLink key={p.route.path} to={p.route.path}>{p.route.label}</NavLink>
-        ))}
-        <button onClick={logout}>Logout ({user.fullName})</button>
-      </nav>
-      <main>
+      <Layout user={user} links={allowed.filter((p) => p.route.label)}>
         <Routes>
           {allowed.map((p) => (
             <Route key={p.route.path} path={p.route.path} element={<p.default />} />
           ))}
           <Route path="*" element={<Navigate to="/tasks" />} />
         </Routes>
-      </main>
+      </Layout>
     </BrowserRouter>
   );
 }
