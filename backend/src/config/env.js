@@ -10,6 +10,8 @@ module.exports = {
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME || 'marketflow',
     dialect: 'mysql',
+    // MySQL 8 login needs the server's public key. Safe here: the database is on a private network
+    dialectOptions: { allowPublicKeyRetrieval: true },
     logging: false,
   },
 };
