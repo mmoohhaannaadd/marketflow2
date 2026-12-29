@@ -9,7 +9,8 @@
     "seed": "sequelize-cli db:seed:all",
     "test": "jest --runInBand",
     "test:unit": "jest tests/unit",
-    "test:integration": "jest tests/integration --runInBand"
+    "test:integration": "jest tests/integration --runInBand",
+    "lint": "eslint src tests"
   },
   "jest": {
     "testEnvironment": "node",
@@ -28,6 +29,9 @@
     "sequelize-cli": "^6.6.5"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
     "jest": "^30.5.2",
     "sqlite3": "^6.0.1",
     "supertest": "^7.3.2"

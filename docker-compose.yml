@@ -20,11 +20,19 @@ services:
       DB_NAME: marketflow
       JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
       SEED_PASSWORD: ${SEED_PASSWORD:?set SEED_PASSWORD in .env}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     ports:
       - "4000:4000"
     depends_on:
       db:
         condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
 
 volumes:
   db_data:
