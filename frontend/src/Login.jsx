@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { api } from './api';
+import Icon from './Icon';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -20,7 +21,8 @@ export default function Login() {
 
   return (
     <form className="login" onSubmit={submit}>
-      <h2>MarketFlow</h2>
+      <div className="logo"><Icon name="logo" /> MarketFlow</div>
+      <p>Sign in to continue</p>
       <input type="email" placeholder="Email" required value={email}
         onChange={(e) => setEmail(e.target.value)} />
       <input type="password" placeholder="Password" required value={password}
